@@ -15,7 +15,7 @@ const LoginPage = () => {
   return (
     <div className="flex items-center justify-center bg-background text-foreground">
       <div className="w-full max-w-xl p-6 bg-card rounded-lg shadow-md">
-        <h2 className="text-2xl font-bold text-center mb-6">Login</h2>
+        <h2 className="text-2xl font-bold text-center mb-6">Login Dummy</h2>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="form-group">
             <label htmlFor="email" className="block text-sm font-medium mb-1">

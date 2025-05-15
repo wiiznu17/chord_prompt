@@ -75,8 +75,6 @@ export default function Home() {
             />
           ))}
         </div>
-
-
       </CategorySection>
 
       <ul className="space-y-2">

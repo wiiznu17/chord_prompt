@@ -9,20 +9,43 @@ const SignupPage = () => {
   const [retypePassword, setRetypePassword] = useState("");
   const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
+  
+    // Validate passwords match
     if (password !== retypePassword) {
       setError("Passwords do not match");
       return;
     }
-
+  
     setError(""); // Clear any previous errors
-    console.log("Name:", name);
-    console.log("Email:", email);
-    console.log("Password:", password);
+  
+    try {
+      // Send data to the backend API
+      const res = await fetch('/api/auth/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, password }),
+      });
+  
+      if (!res.ok) {
+        const errorData = await res.json();
+        setError(errorData.error || "Failed to sign up");
+        return;
+      }
+  
+      // Clear form fields on success
+      setName("");
+      setEmail("");
+      setPassword("");
+      setRetypePassword("");
+      console.log("User signed up successfully");
+    } catch (err) {
+      console.error("Error during sign-up:", err);
+      setError("An unexpected error occurred. Please try again.");
+    }
   };
-
+  
   return (
     <div className="flex items-center justify-center min-h-screen bg-background text-foreground">
       <div className="w-full max-w-xl p-6 bg-card rounded-lg shadow-md">

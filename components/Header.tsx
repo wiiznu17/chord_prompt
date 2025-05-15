@@ -4,8 +4,9 @@ import { Search } from "lucide-react";
 // import { Button } from "./ui/button";
 import AddNew from "./buttons/AddNew";
 import ReqMessage from "./buttons/ReqMessage";
-import { DropdownMenuRadioGroupDemo } from "./dropDown/dropdownButton";
+import { DropdownGenre } from "./dropDown/dropdownGenre";
 import { ThemeToggle } from "./buttons/ThemeToggle";
+import { DropdownUser } from "./dropDown/dropDownUser";
 
 export default function Header() {
   return (
@@ -15,7 +16,7 @@ export default function Header() {
           <Link href="/" className="font-kanit font-medium text-xl hover:opacity-80 transition-opacity">
             Potae
           </Link>
-          <DropdownMenuRadioGroupDemo />
+          <DropdownGenre />
         </div>
 
         <div className="flex items-center relative max-w-xs w-full">
@@ -34,6 +35,7 @@ export default function Header() {
           <ThemeToggle />
           <AddNew />
           <ReqMessage />
+          <DropdownUser />
         </div>
       </div>
     </div>

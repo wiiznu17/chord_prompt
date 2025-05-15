@@ -44,10 +44,10 @@ export default function ClientBody({
                 Borhuu
               </p>
             </div>
-            <div className="flex">
-              <div className="w-1/2 p-4">
+            <div className="flex justify-center items-center">
+              {/* <div className="w-1/2 p-4">
                 {login}
-              </div>
+              </div> */}
               <div className="w-1/2 p-4">
                 {quicktopic}
               </div>

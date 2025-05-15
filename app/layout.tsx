@@ -25,7 +25,7 @@ const Layout = ({
   // const showLoginAndQuickTopic = pathname === '/specific-page';
 
   return (
-    <ClerkProvider>
+    // <ClerkProvider>
       <html lang="en" suppressHydrationWarning>
         <body className="bg-gray-100 text-gray-800">
           <ClientBody login={login} quicktopic={quicktopic}>
@@ -50,7 +50,7 @@ const Layout = ({
           </ClientBody>
         </body>
       </html>
-    </ClerkProvider>
+    // </ClerkProvider>
   );
 };
 

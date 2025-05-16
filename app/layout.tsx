@@ -11,11 +11,11 @@ export const metadata: Metadata = {
 
 const Layout = ({
   children,
-  login,
+  // login,
   quicktopic
 }: {
   children: React.ReactNode
-  login: React.ReactNode
+  // login: React.ReactNode
   quicktopic: React.ReactNode
 }) => {
 
@@ -28,7 +28,7 @@ const Layout = ({
     // <ClerkProvider>
       <html lang="en" suppressHydrationWarning>
         <body className="bg-gray-100 text-gray-800">
-          <ClientBody login={login} quicktopic={quicktopic}>
+          <ClientBody quicktopic={quicktopic}>
 
             {/* <div className="mb-12 text-center">
               <h1 className="text-4xl font-kanit font-medium mb-2">P</h1>

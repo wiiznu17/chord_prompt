@@ -5,7 +5,7 @@ import { sequelize } from '@/lib/db';
 export async function POST(req: NextRequest) {
   try {
     await sequelize.authenticate(); // Ensure the database connection is valid
-    await sequelize.sync(); // Sync models with the database
+    await sequelize.sync({alter: true}); // Sync models with the database
     const body = await req.json();
     const user = await User.create(body);
     return NextResponse.json(user);

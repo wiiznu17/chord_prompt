@@ -1,7 +1,7 @@
 import './globals.css';
 import { Metadata } from 'next';
 import ClientBody from './ClientBody';
-import { ClerkProvider } from '@clerk/nextjs'
+// import { ClerkProvider } from '@clerk/nextjs'
 // import { usePathname } from 'next/navigation';
 
 export const metadata: Metadata = {

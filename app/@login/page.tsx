@@ -54,7 +54,7 @@ const LoginPage = () => {
           </button>
         </form>
         <div className="mt-4 text-center">
-          <p className="text-sm text-muted-foreground">Don't have an account?</p>
+          <p className="text-sm text-muted-foreground">Don&rsquo;t have an account?</p>
           <a
             href="/sign-up"
             className="inline-block mt-2 py-2 px-4 bg-secondary text-secondary-foreground rounded-md hover:bg-secondary/90 focus:outline-none focus:ring-2 focus:ring-ring"

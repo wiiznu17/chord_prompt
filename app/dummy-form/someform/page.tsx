@@ -31,28 +31,28 @@ export default function FormPage() {
     fetchUsers();
   }, []);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    try {
-      const url = editId ? `/api/guitarists` : `/api/guitarists`;
-      const method = editId ? 'PUT' : 'POST';
+  // const handleSubmit = async (e: React.FormEvent) => {
+  //   e.preventDefault();
+  //   try {
+  //     const url = editId ? `/api/guitarists` : `/api/guitarists`;
+  //     const method = editId ? 'PUT' : 'POST';
 
-      const res = await fetch(url, {
-        method,
-        body: JSON.stringify({ ...form, id: editId }),
-        headers: { 'Content-Type': 'application/json' },
-      });
+  //     const res = await fetch(url, {
+  //       method,
+  //       body: JSON.stringify({ ...form, id: editId }),
+  //       headers: { 'Content-Type': 'application/json' },
+  //     });
 
-      if (!res.ok) throw new Error(editId ? 'Failed to update user' : 'Failed to create user');
+  //     if (!res.ok) throw new Error(editId ? 'Failed to update user' : 'Failed to create user');
 
-      setForm({ name: '', band: '', genre: '' });
-      setEditId(null);
-      fetchUsers();
-    } catch (err) {
-      console.error(err);
-      setError(editId ? 'Failed to update user' : 'Failed to create user');
-    }
-  };
+  //     setForm({ name: '', band: '', genre: '' });
+  //     setEditId(null);
+  //     fetchUsers();
+  //   } catch (err) {
+  //     console.error(err);
+  //     setError(editId ? 'Failed to update user' : 'Failed to create user');
+  //   }
+  // };
 
   const handleEdit = (user: User) => {
     setEditId(user.id);

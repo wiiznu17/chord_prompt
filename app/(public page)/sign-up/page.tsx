@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { useState } from "react";
 
 const SignupPage = () => {
@@ -123,12 +124,12 @@ const SignupPage = () => {
           <p className="text-sm text-muted-foreground">
             Already have an account?
           </p>
-          <a
+          <Link
             href="/"
             className="inline-block mt-2 py-2 px-4 bg-secondary text-secondary-foreground rounded-md hover:bg-secondary/90 focus:outline-none focus:ring-2 focus:ring-ring"
           >
             Login
-          </a>
+          </Link>
         </div>
       </div>
     </div>

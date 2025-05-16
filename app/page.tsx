@@ -2,7 +2,7 @@
 
 import CategorySection from "@/components/CategorySection";
 import SongCard from "@/components/SongCard";
-import CategoryCard from "@/components/CategoryCard";
+// import CategoryCard from "@/components/CategoryCard";
 import { useEffect, useState } from "react";
 // import { recentSongs, genres, decades, tags } from "@/lib/data";
 
@@ -21,8 +21,8 @@ type Song = {
 export default function Home() {
 
   const [songs, setSongs] = useState<Song[]>([]);
-  const [form, setForm] = useState({ name: '', band: '', genre: '' });
-  const [editId, setEditId] = useState<number | null>(null);
+  // const [form, setForm] = useState({ name: '', band: '', genre: '' });
+  // const [editId, setEditId] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const fetchSong = async () => {
@@ -34,6 +34,7 @@ export default function Home() {
     } catch (err) {
       console.error(err);
       setError('Failed to load users');
+      console.error(err, error);
     }
   };
 

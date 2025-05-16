@@ -8,7 +8,7 @@ const Page = () => {
         <p className="text-lg leading-relaxed text-muted-foreground">
           Welcome to the Guitar Chord Website! Here, you can explore a wide
           range of guitar chords, learn how to play them, and improve your
-          skills. Whether you're a beginner or an experienced guitarist, this
+          skills. Whether you&rsquo;re a beginner or an experienced guitarist, this
           is the perfect place to enhance your musical journey.
         </p>
       </div>

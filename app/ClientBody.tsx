@@ -9,11 +9,11 @@ import { usePathname } from 'next/navigation';
 
 export default function ClientBody({
   children,
-  login,
+  // login,
   quicktopic,
 }: {
   children: React.ReactNode;
-  login: React.ReactNode;
+  // login: React.ReactNode;
   quicktopic: React.ReactNode;
 }) {
   // Remove any extension-added classes during hydration

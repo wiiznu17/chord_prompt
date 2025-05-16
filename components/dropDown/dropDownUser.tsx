@@ -11,7 +11,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuPortal,
   DropdownMenuSeparator,
-  DropdownMenuShortcut,
+  // DropdownMenuShortcut,
   DropdownMenuSub,
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
@@ -20,7 +20,7 @@ import {
 import Link from "next/link";
 
 export function DropdownUser() {
-  const [position, setPosition] = React.useState("bottom")
+  // const [position, setPosition] = React.useState("bottom")
 
   return (
     <DropdownMenu>

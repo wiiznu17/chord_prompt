@@ -3,7 +3,8 @@
 // dotenv.config({ path: '/../.env.local' });
 import { Sequelize } from "sequelize";
 import * as dotenv from 'dotenv';
-import test from "node:test";
+// import test from "node:test";
+import mysql2 from 'mysql2';
 dotenv.config({ path: '.env.local' });
 
 
@@ -14,7 +15,7 @@ export const sequelize = new Sequelize(
     password:process.env.DB_PASS,
     database: process.env.DB_NAME,
     dialect: 'mysql',
-    dialectModule: require('mysql2'),
+    dialectModule: mysql2,
     benchmark: true
   }
 );

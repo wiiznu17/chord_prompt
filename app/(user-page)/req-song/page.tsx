@@ -1,5 +1,7 @@
 'use client';
 
+import { useSession } from 'next-auth/react';
+// import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 type User = {
@@ -14,6 +16,25 @@ export default function Page() {
   const [form, setForm] = useState({ name: '', band: '', genre: '' });
   const [editId, setEditId] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const { data: session } = useSession();
+  // const router = useRouter();
+
+  // useEffect(() => {
+  //   if (status === 'unauthenticated') {
+  //     router.push('/log-in');
+  //   } else if (status === 'authenticated') {
+  //     fetchUsers();
+  //   }
+  // }, [status, router]);
+  
+  // if (status === 'loading') {
+  //   return <p>Loading...</p>;
+  // }
+
+  useEffect(() => {
+    fetchUsers();
+  }, [])
+
 
   const fetchUsers = async () => {
     try {
@@ -26,10 +47,6 @@ export default function Page() {
       setError('Failed to load users');
     }
   };
-
-  useEffect(() => {
-    fetchUsers();
-  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -74,6 +91,10 @@ export default function Page() {
     <main className="p-6">
       <h1 className="text-2xl font-bold mb-4">Artist Manager</h1>
 
+      <div className="p-4">
+        <h1 className="text-2xl font-bold">Dashboard</h1>
+        <p>Welcome, {session?.user?.email}</p>
+      </div>
       {error && <p className="text-red-500 mb-4">{error}</p>}
 
       {/* <form onSubmit={handleSubmit} className="mb-6 space-y-2 flex flex-col w-1/2">

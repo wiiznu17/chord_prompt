@@ -1,22 +1,35 @@
 "use client";
 
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import { signIn } from "next-auth/react";
 
 const LoginPage = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const router = useRouter();
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    console.log("Email:", email);
-    console.log("Password:", password);
-  };
+const handleLogin = async (e: React.FormEvent) => {
+  e.preventDefault();
+
+  const res = await signIn("credentials", {
+    email,
+    password,
+    redirect: false, // ใช้ false เพื่อจัดการ redirect เอง
+  });
+
+  if (res?.ok) {
+    router.push("/");
+  } else {
+    alert("Login failed. Please check your credentials.");
+  }
+};
 
   return (
     <div className="flex items-center justify-center bg-background text-foreground">
       <div className="w-full max-w-xl p-6 bg-card rounded-lg shadow-md">
         <h2 className="text-2xl font-bold text-center mb-6">Login Dummy</h2>
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleLogin} className="space-y-4">
           <div className="form-group">
             <label htmlFor="email" className="block text-sm font-medium mb-1">
               Email:

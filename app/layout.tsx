@@ -1,6 +1,7 @@
 import './globals.css';
 import { Metadata } from 'next';
 import ClientBody from './ClientBody';
+// import { SessionProvider } from 'next-auth/react';
 // import { ClerkProvider } from '@clerk/nextjs'
 // import { usePathname } from 'next/navigation';
 
@@ -25,7 +26,6 @@ const Layout = ({
   // const showLoginAndQuickTopic = pathname === '/specific-page';
 
   return (
-    // <ClerkProvider>
       <html lang="en" suppressHydrationWarning>
         <body className="bg-gray-100 text-gray-800">
           <ClientBody quicktopic={quicktopic}>
@@ -50,7 +50,6 @@ const Layout = ({
           </ClientBody>
         </body>
       </html>
-    // </ClerkProvider>
   );
 };
 

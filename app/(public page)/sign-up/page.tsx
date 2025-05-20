@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 
 const SignupPage = () => {
   const [name, setName] = useState("");
@@ -9,18 +10,19 @@ const SignupPage = () => {
   const [password, setPassword] = useState("");
   const [retypePassword, setRetypePassword] = useState("");
   const [error, setError] = useState("");
+  const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-  
+
     // Validate passwords match
     if (password !== retypePassword) {
       setError("Passwords do not match");
       return;
     }
-  
+
     setError(""); // Clear any previous errors
-  
+
     try {
       // Send data to the backend API
       const res = await fetch('/api/auth/signup', {
@@ -28,13 +30,21 @@ const SignupPage = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, password }),
       });
-  
-      if (!res.ok) {
+
+      // if (!res.ok) {
+      //   const errorData = await res.json();
+      //   setError(errorData.error || "Failed to sign up");
+      //   return;
+      // }
+
+      if (res.ok) {
+        alert('Signup successful!');
+        router.push('/log-in');
+      } else {
         const errorData = await res.json();
-        setError(errorData.error || "Failed to sign up");
-        return;
+        setError(errorData.error || 'Signup failed');
       }
-  
+
       // Clear form fields on success
       setName("");
       setEmail("");
@@ -46,7 +56,7 @@ const SignupPage = () => {
       setError("An unexpected error occurred. Please try again.");
     }
   };
-  
+
   return (
     <div className="flex items-center justify-center min-h-screen bg-background text-foreground">
       <div className="w-full max-w-xl p-6 bg-card rounded-lg shadow-md">

@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import { ThemeProvider } from "@/components/theme-provider";
 import { usePathname } from 'next/navigation';
 // import LoginPage from "./@login/page";
+import { SessionProvider } from 'next-auth/react';
 
 export default function ClientBody({
   children,
@@ -29,34 +30,36 @@ export default function ClientBody({
 
   return (
     <div className="flex flex-col min-h-screen">
-      <ThemeProvider
-        attribute="class"
-        defaultTheme="light"
-        enableSystem
-        disableTransitionOnChange
-      >
-        <Header />
-        {showLoginAndQuickTopic && (
-          <div>
-            <div className="mb-12 text-center">
-              <h1 className="text-4xl font-kanit font-medium mb-2">P</h1>
-              <p className="text-zinc-500 font-kanit">
-                Borhuu
-              </p>
-            </div>
-            <div className="flex justify-center items-center">
-              {/* <div className="w-1/2 p-4">
+      <SessionProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <Header />
+          {showLoginAndQuickTopic && (
+            <div>
+              <div className="mb-12 text-center">
+                <h1 className="text-4xl font-kanit font-medium mb-2">P</h1>
+                <p className="text-zinc-500 font-kanit">
+                  Borhuu
+                </p>
+              </div>
+              <div className="flex justify-center items-center">
+                {/* <div className="w-1/2 p-4">
                 {login}
               </div> */}
-              <div className="w-1/2 p-4">
-                {quicktopic}
+                <div className="w-1/2 p-4">
+                  {quicktopic}
+                </div>
               </div>
             </div>
-          </div>
-        )}
-        <main className="flex-1">{children}</main>
-        <Footer />
-      </ThemeProvider>
+          )}
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </ThemeProvider>
+      </SessionProvider>
     </div>
   );
 }

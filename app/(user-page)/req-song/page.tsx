@@ -4,16 +4,15 @@ import { useSession } from 'next-auth/react';
 // import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
-type User = {
+type ReqForm = {
   id: number;
-  name: string;
-  band: string;
-  genre: string;
+  song_name: string;
+  artist: string;
 };
 
 export default function Page() {
-  const [users, setUsers] = useState<User[]>([]);
-  const [form, setForm] = useState({ name: '', band: '', genre: '' });
+  const [users, setReq] = useState<ReqForm[]>([]);
+  const [form, setForm] = useState({ song_name: '', artist: '' });
   const [editId, setEditId] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const { data: session } = useSession();
@@ -41,7 +40,7 @@ export default function Page() {
       const res = await fetch('/api/users');
       if (!res.ok) throw new Error('Failed to fetch users');
       const data = await res.json();
-      setUsers(data);
+      setReq(data);
     } catch (err) {
       console.error(err);
       setError('Failed to load users');
@@ -51,7 +50,7 @@ export default function Page() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const url = editId ? `/api/guitarists` : `/api/guitarists`;
+      const url = editId ? `/api/req-song` : `/api/req-song`;
       const method = editId ? 'PUT' : 'POST';
 
       const res = await fetch(url, {
@@ -60,64 +59,55 @@ export default function Page() {
         headers: { 'Content-Type': 'application/json' },
       });
 
-      if (!res.ok) throw new Error(editId ? 'Failed to update user' : 'Failed to create user');
+      if (!res.ok) throw new Error(editId ? 'Failed to update request' : 'Failed to create request');
 
-      setForm({ name: '', band: '', genre: '' });
+      setForm({ song_name: '', artist: '' });
       setEditId(null);
-      fetchUsers();
+      // fetchUsers();
     } catch (err) {
       console.error(err);
       setError(editId ? 'Failed to update user' : 'Failed to create user');
     }
   };
 
-  const handleEdit = (user: User) => {
-    setEditId(user.id);
-    setForm({ name: user.name, band: user.band, genre: user.genre });
-  };
+  // const handleEdit = (user: User) => {
+  //   setEditId(user.id);
+  //   setForm({ name: user.name, band: user.band, genre: user.genre });
+  // };
 
-  const handleDelete = async (id: number) => {
-    try {
-      const res = await fetch(`/api/users?id=${id}`, { method: 'DELETE' });
-      if (!res.ok) throw new Error('Failed to delete user');
-      fetchUsers();
-    } catch (err) {
-      console.error(err);
-      setError('Failed to delete user');
-    }
-  };
+  // const handleDelete = async (id: number) => {
+  //   try {
+  //     const res = await fetch(`/api/users?id=${id}`, { method: 'DELETE' });
+  //     if (!res.ok) throw new Error('Failed to delete user');
+  //     fetchUsers();
+  //   } catch (err) {
+  //     console.error(err);
+  //     setError('Failed to delete user');
+  //   }
+  // };
 
   return (
     <main className="p-6">
       <h1 className="text-2xl font-bold mb-4">Artist Manager</h1>
 
       <div className="p-4">
-        <h1 className="text-2xl font-bold">Dashboard</h1>
+        <h1 className="text-2xl font-bold">Request Song</h1>
         <p>Welcome, {session?.user?.email}</p>
       </div>
       {error && <p className="text-red-500 mb-4">{error}</p>}
 
-      {/* <form onSubmit={handleSubmit} className="mb-6 space-y-2 flex flex-col w-1/2">
+      <form onSubmit={handleSubmit} className="mb-6 space-y-2 flex flex-col w-1/2">
         <input
-          placeholder="Name"
-          value={form.name}
-          onChange={(e) => setForm({ ...form, name: e.target.value })}
+          placeholder="Song name"
+          value={form.song_name}
+          onChange={(e) => setForm({ ...form, song_name: e.target.value })}
           className="border px-2 py-1"
           required
         />
         <input
           placeholder="Band"
-          value={form.band}
-          onChange={(e) => setForm({ ...form, band: e.target.value })}
-          className="border px-2 py-1"
-          // type="email"
-          required
-        />
-
-        <input
-          placeholder="Genre"
-          value={form.genre}
-          onChange={(e) => setForm({ ...form, genre: e.target.value })}
+          value={form.artist}
+          onChange={(e) => setForm({ ...form, artist: e.target.value })}
           className="border px-2 py-1"
           // type="email"
           required
@@ -125,9 +115,9 @@ export default function Page() {
         <button type="submit" className="bg-black text-white px-3 py-1 rounded">
           {editId ? 'Update' : 'Create'}
         </button>
-      </form> */}
+      </form>
 
-      <ul className="space-y-2">
+      {/* <ul className="space-y-2">
         {users.map((user) => (
           <li key={user.id} className="flex justify-between items-center border p-2 w-1/2">
             <span>
@@ -146,7 +136,7 @@ export default function Page() {
             </div>
           </li>
         ))}
-      </ul>
+      </ul> */}
     </main>
   );
 }

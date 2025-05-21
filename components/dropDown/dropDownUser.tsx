@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { useSession, signOut } from "next-auth/react";
 import { SquareUserRound } from 'lucide-react';
 import { Button } from "@/components/ui/button"
 import {
@@ -21,12 +22,14 @@ import Link from "next/link";
 
 export function DropdownUser() {
   // const [position, setPosition] = React.useState("bottom")
+  const { data: session } = useSession();
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="outline">
           <SquareUserRound />
+          {session?.user?.name || session?.user?.email || 'Account'}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56">
@@ -64,15 +67,26 @@ export function DropdownUser() {
           </DropdownMenuSub>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem>
-          Log out
-        </DropdownMenuItem>
-        <DropdownMenuItem>
-          <Link href='/log-in'>Log in </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem>
-          <Link href='/sign-up'>Sign up </Link>
-        </DropdownMenuItem>
+
+        {session ? (
+          <>
+            <DropdownMenuItem
+              onClick={() => signOut({ callbackUrl: '/log-in' })}
+              className="text-red-600"
+            >
+              Log out
+            </DropdownMenuItem>
+          </>
+        ) : (
+          <>
+            <DropdownMenuItem>
+              <Link href='/log-in'>Log in </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem>
+              <Link href='/sign-up'>Sign up </Link>
+            </DropdownMenuItem>
+          </>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   )

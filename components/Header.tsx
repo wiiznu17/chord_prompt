@@ -10,8 +10,8 @@ import { DropdownUser } from "./dropDown/dropDownUser";
 
 export default function Header() {
   return (
-    <div className="border-b py-3 px-4 sticky top-0 z-50 bg-background">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
+    <div className="border-b py-3 px-8 sticky top-0 z-50 bg-background">
+      <div className="max-w-8xl mx-auto flex items-center justify-between">
         <div className="flex items-center gap-6">
           <Link href="/" className="font-kanit font-medium text-xl hover:opacity-80 transition-opacity">
             Potae
